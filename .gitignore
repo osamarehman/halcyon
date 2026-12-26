@@ -1,0 +1,4 @@
+# cosign private keys: never commit these
+cosign.key
+cosign.private
+*.iso

@@ -1,0 +1,69 @@
+# halcyon
+
+A personal desktop image built with [BlueBuild](https://blue-build.org) on top of Bazzite
+(`bazzite-gnome-nvidia-open`): GNOME with a dark WhiteSur theme, Steam, Docker and a dev toolchain.
+
+## What is in the image
+
+| Area | Contents |
+|---|---|
+| Base | Bazzite GNOME, NVIDIA open kernel modules, Steam |
+| Theme | WhiteSur Dark (GTK, shell, icons, cursors), Dash to Dock, Blur my Shell, window buttons on the left |
+| Browsers | Brave (rpm), Zen and Chrome (Flatpak) |
+| Apps | LibreOffice, qBittorrent, mpv, Flatseal (Flatpak) |
+| Containers | Docker Engine with compose and buildx, plus Bazzite's podman and distrobox |
+| Dev | gcc, clang, make, cmake, OpenSSL headers, gh, ripgrep, fd, jq, adb, fastboot |
+
+Per-user tools are not baked in, because they update faster than the image. `ujust setup-dev` installs
+Rust, Node, Python, Bun, Go, Java, uv, Zed, Claude Code, Cap CLI and AB Download Manager into the home folder.
+
+## Install
+
+1. Install stock Bazzite (GNOME, NVIDIA open) from its ISO onto the target disk.
+2. Switch to this image, then reboot:
+
+   ```bash
+   sudo bootc switch ghcr.io/osamarehman/halcyon:latest
+   systemctl reboot
+   ```
+
+3. Switch again with signature checking on, then reboot:
+
+   ```bash
+   sudo bootc switch --enforce-container-sigpolicy ghcr.io/osamarehman/halcyon:latest
+   systemctl reboot
+   ```
+
+## First login
+
+```bash
+ujust apply-theme   # theme for libadwaita apps and Flatpaks
+ujust setup-dev     # toolchains, Zed, Claude Code, Cap CLI, AB Download Manager
+```
+
+## Moving from Windows
+
+On Windows, with every browser closed:
+
+```powershell
+pwsh -File migrate\backup-windows.ps1 -Dest E:\linux-migration
+```
+
+On Linux:
+
+```bash
+ujust import-zen /run/media/$USER/SHARED/linux-migration/zen
+ujust import-cs2 /path/to/SteamLibrary
+```
+
+Zen moves completely. Chrome and Brave only bring bookmarks: their cookies and saved passwords are
+encrypted with a Windows key, so turn on Sync before leaving Windows.
+
+## Changing the image
+
+Edit `recipes/recipe.yml` and push. GitHub Actions rebuilds the image on every push and once a day;
+the machine picks it up with `ujust update`.
+
+- Desktop defaults: `files/system/etc/dconf/db/distro.d/50-halcyon`
+- Theme install: `files/scripts/install-whitesur.sh`
+- `ujust` recipes: `files/justfiles/halcyon.just`

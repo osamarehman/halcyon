@@ -1,0 +1,89 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# image will be published to ghcr.io/<user>/halcyon
+name: halcyon
+description: Bazzite GNOME for an NVIDIA desktop, with a dark macOS-style theme and a dev toolchain.
+
+# GNOME + open NVIDIA kernel modules (needed for RTX 50-series). Steam is already in this base.
+base-image: ghcr.io/ublue-os/bazzite-gnome-nvidia-open
+image-version: stable
+
+modules:
+  - type: files
+    files:
+      - source: system
+        destination: /
+
+  - type: dnf
+    repos:
+      files:
+        - https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
+    install:
+      packages:
+        # browsers (Brave recommends its rpm over the Flatpak)
+        - brave-browser
+        # containers: Docker Engine replaces Docker Desktop
+        - docker-cli
+        - moby-engine
+        - docker-compose
+        - docker-buildx
+        # android
+        - android-tools
+        # build tools that rustup, node-gyp and pip wheels expect on the host
+        - gcc
+        - gcc-c++
+        - make
+        - cmake
+        - clang
+        - openssl-devel
+        - pkgconf-pkg-config
+        # agent-friendly CLI tools
+        - gh
+        - ripgrep
+        - fd-find
+        - jq
+        # theme: shell extensions, version-matched to this GNOME by Fedora
+        - gnome-shell-extension-user-theme
+        - gnome-shell-extension-dash-to-dock
+        - gnome-shell-extension-blur-my-shell
+        - gnome-shell-extension-appindicator
+        # theme: build-time needs of the WhiteSur installer
+        - sassc
+        - glib2-devel
+
+  - type: fonts
+    fonts:
+      nerd-fonts:
+        - JetBrainsMono
+
+  - type: script
+    scripts:
+      - install-whitesur.sh
+    snippets:
+      - "chmod +x /usr/libexec/halcyon/*.sh"
+      # compile /etc/dconf/db/distro.d into the system defaults database
+      - "dconf update"
+
+  - type: default-flatpaks
+    configurations:
+      - notify: true
+        scope: system
+        install:
+          - app.zen_browser.zen
+          - com.google.Chrome
+          - org.libreoffice.LibreOffice
+          - org.qbittorrent.qBittorrent
+          - io.mpv.Mpv
+          - com.github.tchx84.Flatseal
+
+  - type: justfiles
+    validate: true
+    include:
+      - halcyon.just
+
+  - type: systemd
+    system:
+      enabled:
+        - docker.socket
+
+  - type: signing
