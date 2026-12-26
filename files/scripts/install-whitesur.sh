@@ -7,6 +7,9 @@ trap 'rm -rf "$work"' EXIT
 # The installers write caches under $HOME; keep that out of the image.
 export HOME="$work/home"
 mkdir -p "$HOME"
+# The GTK theme installer looks up the calling user and exits silently when USER is unset,
+# which it is in an image build.
+export USER=root LOGNAME=root
 
 clone() {
     git clone --depth 1 "https://github.com/vinceliuice/$1.git" "$work/$1"
