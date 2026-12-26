@@ -10,6 +10,8 @@ mkdir -p "$HOME"
 # The GTK theme installer looks up the calling user and exits silently when USER is unset,
 # which it is in an image build.
 export USER=root LOGNAME=root
+# There is no terminal in a build; the installer's progress animation needs one unless silenced.
+export TERM=xterm
 
 clone() {
     git clone --depth 1 "https://github.com/vinceliuice/$1.git" "$work/$1"
@@ -20,7 +22,7 @@ clone WhiteSur-icon-theme
 clone WhiteSur-cursors
 
 # With no colour flag the installer writes both WhiteSur-Light and WhiteSur-Dark.
-( cd "$work/WhiteSur-gtk-theme" && ./install.sh -d /usr/share/themes )
+( cd "$work/WhiteSur-gtk-theme" && ./install.sh --silent-mode -d /usr/share/themes )
 ( cd "$work/WhiteSur-icon-theme" && ./install.sh -d /usr/share/icons )
 # As root the cursor installer targets /usr/share/icons/WhiteSur-cursors.
 ( cd "$work/WhiteSur-cursors" && ./install.sh )
