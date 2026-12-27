@@ -18,6 +18,7 @@ whole on every update. Work with that instead of around it.
 - Containers: `docker` and `docker compose` (Docker Engine, no Docker Desktop), `podman`, `distrobox`.
 - Build tools: `gcc`, `g++`, `clang`, `make`, `cmake`, `pkg-config`, OpenSSL headers.
 - CLI: `git`, `gh`, `rg`, `fd`, `jq`, `adb`, `fastboot`.
+- Monitoring: Mission Center (Flatpak) and Vitals in the top bar. `nethogs` works without root for the `wheel` group.
 - GPU: NVIDIA with the open kernel modules. Containers get the GPU through the NVIDIA container toolkit.
 
 ## Paths and writes
@@ -28,7 +29,7 @@ whole on every update. Work with that instead of around it.
 
 ## System tasks
 
-- `ujust` lists maintenance recipes. This image adds `ujust setup-dev`, `ujust apply-theme`,
+- `ujust` lists maintenance recipes. This image adds `ujust setup-dev`, `ujust setup-monitor`, `ujust apply-theme`,
   `ujust import-zen` and `ujust import-cs2`.
 - Update: `ujust update`. Roll back a bad update: `rpm-ostree rollback`, then reboot.
 - System changes that need a reboot are normal here. Say so instead of looking for a live workaround.

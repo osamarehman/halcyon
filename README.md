@@ -15,14 +15,15 @@ This is one person's setup. You can use it as it is, or fork it to build your ow
 | Area | Contents |
 |---|---|
 | Base | Bazzite GNOME, NVIDIA open kernel modules, Steam |
-| Theme | WhiteSur Dark (GTK, shell, icons, cursors), Dash to Dock, Blur my Shell, window buttons on the left |
+| Theme | WhiteSur Dark (GTK, shell, icons, cursors), Dash to Dock, Blur my Shell, Multi Monitor Bar, window buttons on the left |
 | Browsers | Brave (rpm), Zen and Chrome (Flatpak) |
-| Apps | LibreOffice, qBittorrent, mpv, Flatseal (Flatpak) |
+| Apps | LibreOffice, qBittorrent, mpv, Flatseal, Bitwarden (Flatpak) |
+| Monitoring | Mission Center with network speed per app (`nethogs`), Vitals in the top bar |
 | Containers | Docker Engine with compose and buildx, plus Bazzite's podman and distrobox |
 | Dev | gcc, clang, make, cmake, OpenSSL headers, gh, ripgrep, fd, jq, adb, fastboot |
 
 Per-user tools are not baked in, because they update faster than the image. `ujust setup-dev` installs
-Rust, Node, Python, Bun, Go, Java, uv, Zed, Claude Code and AB Download Manager into the home folder.
+Rust, Node, Python, Bun, Go, Java, uv, Zed, Claude Code, Bitwarden CLI, Cap and AB Download Manager into the home folder.
 
 ## Install
 
@@ -45,8 +46,14 @@ Rust, Node, Python, Bun, Go, Java, uv, Zed, Claude Code and AB Download Manager 
 
 ```bash
 ujust apply-theme   # theme for libadwaita apps and Flatpaks
-ujust setup-dev     # toolchains, Zed, Claude Code, AB Download Manager
+ujust setup-dev     # toolchains, Zed, Claude Code, Bitwarden CLI, Cap, AB Download Manager
+ujust setup-monitor # Mission Center charts, open at login, top bar temperatures
 ```
+
+`nethogs` can read network traffic without a password for anyone in the `wheel` group, so any program
+running as an administrator account can too. To turn that off, remove the `setcap` line from the recipe.
+The Mission Center setup is also available [on its own](https://github.com/osamarehman/mission-center-setup)
+for other distributions.
 
 ## Moving from Windows
 

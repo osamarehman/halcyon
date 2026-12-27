@@ -15,13 +15,28 @@ button-layout='close,minimize,maximize:'
 
 [org/gnome/mutter]
 center-new-windows=true
+edge-tiling=true
+
+[org/gnome/nautilus/preferences]
+default-folder-viewer='list-view'
+
+[org/gnome/settings-daemon/plugins/color]
+night-light-enabled=true
+night-light-schedule-automatic=false
+night-light-schedule-from=19.0
+night-light-schedule-to=6.0
+night-light-temperature=uint32 4088
+
+[org/gnome/settings-daemon/plugins/power]
+sleep-inactive-ac-type='nothing'
 
 [org/gnome/desktop/peripherals/mouse]
 accel-profile='flat'
 
 [org/gnome/shell]
-enabled-extensions=['user-theme@gnome-shell-extensions.gcampax.github.com', 'dash-to-dock@micxgx.gmail.com', 'blur-my-shell@aunetx', 'appindicatorsupport@rgcjonas.gmail.com']
-favorite-apps=['org.gnome.Nautilus.desktop', 'app.zen_browser.zen.desktop', 'dev.zed.Zed.desktop', 'org.gnome.Ptyxis.desktop', 'steam.desktop', 'org.libreoffice.LibreOffice.desktop', 'io.mpv.Mpv.desktop', 'org.qbittorrent.qBittorrent.desktop', 'org.gnome.Settings.desktop']
+enabled-extensions=['user-theme@gnome-shell-extensions.gcampax.github.com', 'dash-to-dock@micxgx.gmail.com', 'blur-my-shell@aunetx', 'appindicatorsupport@rgcjonas.gmail.com', 'multi-monitors-bar@frederykabryan', 'Vitals@CoreCoding.com']
+favorite-apps=['org.gnome.Nautilus.desktop', 'brave-browser.desktop', 'org.gnome.Ptyxis.desktop', 'org.gnome.Calculator.desktop', 'org.gnome.Settings.desktop', 'app.zen_browser.zen.desktop', 'io.missioncenter.MissionCenter.desktop']
+always-show-log-out=true
 
 [org/gnome/shell/extensions/user-theme]
 name='WhiteSur-Dark'
@@ -36,3 +51,12 @@ running-indicator-style='DOTS'
 custom-theme-shrink=true
 show-trash=true
 show-mounts=false
+multi-monitor=true
+
+# setup-monitor adds temperatures that depend on the hardware
+[org/gnome/shell/extensions/vitals]
+hot-sensors=['_processor_usage_', '_memory_usage_', '_gpu#1_utilization_', '_temperature_gpu_', '__network-rx_max__', '__network-tx_max__']
+show-gpu=true
+update-time=3
+include-public-ip=false
+monitor-cmd='flatpak run io.missioncenter.MissionCenter'

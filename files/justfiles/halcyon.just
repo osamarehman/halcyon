@@ -2,9 +2,13 @@
 apply-theme:
     /usr/libexec/halcyon/apply-theme.sh
 
-# Install the per-user dev toolchain: Rust, Node, Python, Zed, Claude Code, Cap CLI, AB Download Manager
+# Install the per-user dev toolchain: Rust, Node, Python, Zed, Claude Code, Bitwarden CLI, Cap, AB Download Manager
 setup-dev:
     /usr/libexec/halcyon/setup-dev.sh
+
+# Set up Mission Center: network per app, temperature charts, open at login
+setup-monitor:
+    /usr/libexec/halcyon/setup-monitor.sh
 
 # Restore a Zen profile copied from Windows. Example: ujust import-zen /run/media/$USER/SHARED/linux-migration/zen
 import-zen path:

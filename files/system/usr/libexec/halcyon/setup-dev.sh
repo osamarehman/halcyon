@@ -18,9 +18,9 @@ fi
 step "Rust"
 have rustup || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
 
-step "mise: Node, Python, Bun, Go, Java"
+step "mise: Node, Python, Bun, Go, Java, Bitwarden CLI"
 have mise || curl -fsSL https://mise.run | sh
-mise use --global node@lts python@3 bun@latest go@latest java@temurin-21
+mise use --global node@lts python@3 bun@latest go@latest java@temurin-21 bitwarden@latest
 grep -q 'mise activate' "$HOME/.bashrc" 2>/dev/null || echo 'eval "$(mise activate bash)"' >> "$HOME/.bashrc"
 
 step "uv"
@@ -32,14 +32,24 @@ have claude || curl -fsSL https://claude.ai/install.sh | bash
 step "Zed"
 have zed || curl -f https://zed.dev/install.sh | sh
 
-step "Cap CLI"
-# Cap's install script only handles .deb and exits with an error without dpkg, which would stop this one.
-if have cap; then
-    :
-elif have dpkg || have apt-get; then
-    curl -fsSL https://cap.so/install-cli.sh | sh
-else
-    echo "Skipped: the Cap installer needs a Debian-based system. An .rpm is at https://cap.so/download/linux-rpm"
+step "Cap"
+# Cap ships a .deb and an .rpm. Neither can be installed on a read-only /usr, so unpack the .rpm at home.
+cap="$HOME/.local/opt/cap"
+if ! have cap && [[ ! -x "$cap/usr/bin/Cap" ]]; then
+    tmp="$(mktemp -d)"
+    if curl -fL -o "$tmp/cap.rpm" "${CAP_RPM_URL:-https://cap.so/download/linux-rpm}" &&
+        ( cd "$tmp" && rpm2cpio cap.rpm | cpio -idm --quiet ) && [[ -x "$tmp/usr/bin/Cap" ]]; then
+        mkdir -p "$cap" "$HOME/.local/bin" "$HOME/.local/share/applications" "$HOME/.local/share/icons"
+        cp -r "$tmp/usr" "$cap/"
+        for bin in Cap cap-cli cap-muxer; do ln -sfn "$cap/usr/bin/$bin" "$HOME/.local/bin/$bin"; done
+        ln -sfn "$cap/usr/bin/cap-cli" "$HOME/.local/bin/cap"
+        cp -r "$cap/usr/share/icons/." "$HOME/.local/share/icons/"
+        sed "s|^Exec=[^ ]*|Exec=$cap/usr/bin/Cap|" "$cap/usr/share/applications/Cap.desktop" \
+            > "$HOME/.local/share/applications/Cap.desktop"
+    else
+        echo "Skipped: could not download or unpack Cap. Run this again to retry."
+    fi
+    rm -rf "$tmp"
 fi
 
 step "AB Download Manager"
