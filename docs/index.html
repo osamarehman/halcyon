@@ -91,7 +91,7 @@ h3+.code{margin-top:.75rem}
 <div class="actions"><a class="button" href="#install">Switch to it</a><a href="https://github.com/osamarehman/halcyon/blob/main/recipes/recipe.yml">Read the recipe</a></div>
 </div>
 <figure>
-<img src="screenshots/halcyon-bazzite-gnome-macos-theme-desktop.webp" width="1600" height="900" fetchpriority="high" alt="Halcyon desktop: Bazzite GNOME with the dark WhiteSur macOS-style theme and a dock with Files, Zen Browser, Terminal, Steam and LibreOffice">
+<img src="screenshots/halcyon-bazzite-gnome-macos-theme-desktop.webp" width="1600" height="900" fetchpriority="high" alt="Halcyon desktop: Bazzite GNOME with the dark WhiteSur macOS-style theme and a dock, with CPU, memory, GPU and network readings in the top bar">
 <figcaption>The desktop a new user gets, with Bazzite's own wallpaper.</figcaption>
 </figure>
 
@@ -103,18 +103,26 @@ h3+.code{margin-top:.75rem}
 <p>Language toolchains are left out because they change faster than the image does. One command, <code>ujust setup-dev</code>, puts them in your home folder.</p>
 </div>
 <div>
-<img src="screenshots/halcyon-fedora-atomic-docker-dev-tools.webp" width="1600" height="900" loading="lazy" alt="Terminal on Halcyon showing Docker, gcc, GitHub CLI and ripgrep already installed on a Fedora Atomic desktop, next to the Files app">
+<img src="screenshots/halcyon-fedora-atomic-docker-dev-tools.webp" width="1600" height="770" loading="lazy" alt="Terminal on Halcyon showing Docker, gcc, GitHub CLI and ripgrep already installed on a Fedora Atomic desktop, next to the Files app">
 <dl>
 <div><dt>Base</dt><dd>Bazzite GNOME with the open NVIDIA driver, and Steam</dd></div>
 <div><dt>Containers</dt><dd>Docker Engine with Compose and Buildx, Podman, Distrobox</dd></div>
 <div><dt>Build tools</dt><dd>gcc, clang, make, cmake, OpenSSL headers</dd></div>
 <div><dt>Command line</dt><dd>gh, ripgrep, fd, jq, adb, fastboot</dd></div>
-<div><dt>Apps</dt><dd>Brave, Zen, Chrome, LibreOffice, qBittorrent, mpv, Flatseal</dd></div>
-<div><dt>Theme</dt><dd>WhiteSur Dark for windows, icons and cursors, Dash to Dock, JetBrains Mono Nerd Font</dd></div>
-<div><dt>From setup-dev</dt><dd>Rust, Node, Python, Bun, Go, Java, uv, Zed, Claude Code, AB Download Manager</dd></div>
+<div><dt>Apps</dt><dd>Brave, Zen, Chrome, LibreOffice, qBittorrent, mpv, Flatseal, Bitwarden</dd></div>
+<div><dt>Monitoring</dt><dd>Mission Center with network speed per app, Vitals in the top bar</dd></div>
+<div><dt>Theme</dt><dd>WhiteSur Dark for windows, icons and cursors, Dash to Dock, a top bar on every screen, JetBrains Mono Nerd Font</dd></div>
+<div><dt>From setup-dev</dt><dd>Rust, Node, Python, Bun, Go, Java, uv, Zed, Claude Code, Bitwarden CLI, Cap, AB Download Manager</dd></div>
 </dl>
 </div>
 </div>
+</section>
+
+<section>
+<h2>See what is using your PC</h2>
+<p>The top bar shows CPU, memory, GPU and network speed. Its menu has a button for Mission Center, which lists the network speed of every app. <code>ujust setup-monitor</code> adds temperature charts, opens it at login, and puts CPU and memory temperature in the top bar if your PC has those sensors.</p>
+<figure style="margin-top:1.5rem"><img src="screenshots/halcyon-mission-center-network-usage-per-app.webp" width="1280" height="400" loading="lazy" alt="Mission Center on Halcyon with a Network column showing the speed of each app"></figure>
+<p>To make this work without a password, <code>nethogs</code> can read network traffic for administrator accounts, and so can any program they run. On another distribution, use the <a href="https://osamarehman.github.io/mission-center-setup/">separate setup script</a>.</p>
 </section>
 
 <section id="install">
@@ -130,7 +138,8 @@ systemctl reboot</code></pre><button type="button" hidden>Copy commands</button>
 systemctl reboot</code></pre><button type="button" hidden>Copy commands</button></div><p>From here on, the system only accepts updates signed with this project's key.</p></div>
 <div class="step"><h3>4. Finish your account</h3>
 <div class="code"><pre tabindex="0"><code>ujust apply-theme
-ujust setup-dev</code></pre><button type="button" hidden>Copy commands</button></div></div>
+ujust setup-dev
+ujust setup-monitor</code></pre><button type="button" hidden>Copy commands</button></div></div>
 </div>
 <div>
 <h3>Before you switch</h3>
