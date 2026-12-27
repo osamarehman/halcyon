@@ -33,10 +33,17 @@ step "Zed"
 have zed || curl -f https://zed.dev/install.sh | sh
 
 step "Cap CLI"
-have cap || curl -fsSL https://cap.so/install-cli.sh | sh
+# Cap's install script only handles .deb and exits with an error without dpkg, which would stop this one.
+if have cap; then
+    :
+elif have dpkg || have apt-get; then
+    curl -fsSL https://cap.so/install-cli.sh | sh
+else
+    echo "Skipped: the Cap installer needs a Debian-based system. An .rpm is at https://cap.so/download/linux-rpm"
+fi
 
 step "AB Download Manager"
-[[ -d "$HOME/.local/ab-download-manager" ]] || have abdownloadmanager || \
+[[ -d "$HOME/.local/ABDownloadManager" ]] || have ABDownloadManager || \
     bash <(curl -fsSL https://raw.githubusercontent.com/amir1376/ab-download-manager/master/scripts/install.sh)
 
 step "Claude Code: tell agents how this OS works"
