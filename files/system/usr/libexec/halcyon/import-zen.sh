@@ -15,9 +15,11 @@ if pgrep -x 'zen|zen-bin' >/dev/null || \
 fi
 
 # Flatpak Zen keeps its data under ~/.var; a native install uses ~/.zen.
+install_id=""
 if flatpak info app.zen_browser.zen >/dev/null 2>&1; then
-    dest="$HOME/.var/app/app.zen_browser.zen/zen"
-    [[ -d "$HOME/.var/app/app.zen_browser.zen/.zen" ]] && dest="$HOME/.var/app/app.zen_browser.zen/.zen"
+    dest="$HOME/.var/app/app.zen_browser.zen/.zen"
+    # Zen derives this from its install path, /app/zen. Without an entry for it, Zen can start a new empty profile.
+    install_id="2953CB39A2589173"
 else
     dest="$HOME/.zen"
 fi
@@ -53,5 +55,10 @@ Default=1
 StartWithLastProfile=1
 Version=2
 EOF
+
+if [[ -n "$install_id" ]]; then
+    printf '\n[Install%s]\nDefault=Profiles/%s\nLocked=1\n' "$install_id" "$profile" >> "$dest/profiles.ini"
+    printf '[%s]\nDefault=Profiles/%s\nLocked=1\n' "$install_id" "$profile" > "$dest/installs.ini"
+fi
 
 echo "Done. Start Zen: cookies, logins, bookmarks and extensions should all be there."
