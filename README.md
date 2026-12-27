@@ -1,7 +1,14 @@
-# halcyon
+# Halcyon: a custom Bazzite image for gaming and development
 
-A personal desktop image built with [BlueBuild](https://blue-build.org) on top of Bazzite
-(`bazzite-gnome-nvidia-open`): GNOME with a dark WhiteSur theme, Steam, Docker and a dev toolchain.
+A Linux desktop image built with [BlueBuild](https://blue-build.org) on top of
+[Bazzite](https://bazzite.gg) (`bazzite-gnome-nvidia-open`, Fedora Atomic): GNOME with a dark macOS-style
+WhiteSur theme, NVIDIA drivers, Steam, Docker and a dev toolchain.
+
+**Website:** https://osamarehman.github.io/halcyon/
+
+![Halcyon desktop: Bazzite GNOME with a dark macOS-style WhiteSur theme and dock](docs/screenshots/halcyon-bazzite-gnome-macos-theme-desktop.webp)
+
+This is one person's setup. You can use it as it is, or fork it to build your own Bazzite image.
 
 ## What is in the image
 
@@ -15,7 +22,7 @@ A personal desktop image built with [BlueBuild](https://blue-build.org) on top o
 | Dev | gcc, clang, make, cmake, OpenSSL headers, gh, ripgrep, fd, jq, adb, fastboot |
 
 Per-user tools are not baked in, because they update faster than the image. `ujust setup-dev` installs
-Rust, Node, Python, Bun, Go, Java, uv, Zed, Claude Code, Cap CLI and AB Download Manager into the home folder.
+Rust, Node, Python, Bun, Go, Java, uv, Zed, Claude Code and AB Download Manager into the home folder.
 
 ## Install
 
@@ -38,7 +45,7 @@ Rust, Node, Python, Bun, Go, Java, uv, Zed, Claude Code, Cap CLI and AB Download
 
 ```bash
 ujust apply-theme   # theme for libadwaita apps and Flatpaks
-ujust setup-dev     # toolchains, Zed, Claude Code, Cap CLI, AB Download Manager
+ujust setup-dev     # toolchains, Zed, Claude Code, AB Download Manager
 ```
 
 ## Moving from Windows
@@ -67,3 +74,8 @@ the machine picks it up with `ujust update`.
 - Desktop defaults: `files/system/etc/dconf/db/distro.d/50-halcyon`
 - Theme install: `files/scripts/install-whitesur.sh`
 - `ujust` recipes: `files/justfiles/halcyon.just`
+
+## License
+
+[MIT](LICENSE). This covers the recipe, scripts and documentation here. Bazzite, WhiteSur and the other
+software in the image have their own licenses.

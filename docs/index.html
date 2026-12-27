@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halcyon: a Bazzite image for gaming and development</title>
+<meta name="description" content="A custom Bazzite GNOME image for NVIDIA desktops with Steam, Docker, build tools and a dark macOS-style theme already set up. Switch to it with one command.">
+<link rel="canonical" href="https://osamarehman.github.io/halcyon/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Halcyon: a Bazzite image for gaming and development">
+<meta property="og:description" content="A custom Bazzite GNOME image for NVIDIA desktops with Steam, Docker, build tools and a dark macOS-style theme already set up. Switch to it with one command.">
+<meta property="og:url" content="https://osamarehman.github.io/halcyon/">
+<meta property="og:image" content="https://osamarehman.github.io/halcyon/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Halcyon desktop with a dark macOS-style theme and a dock">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1f29'/%3E%3Cpath d='M10 7v18M22 7v18M10 16h12' fill='none' stroke='%237ed3e6' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Halcyon","description":"A custom Bazzite GNOME image for NVIDIA desktops with Steam, Docker, build tools and a dark macOS-style theme already set up. Switch to it with one command.","url":"https://osamarehman.github.io/halcyon/","codeRepository":"https://github.com/osamarehman/halcyon","runtimePlatform":"Linux, Fedora Atomic, Bazzite","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Usama Rehman","url":"https://github.com/osamarehman"}}
+</script>
+<style>
+@font-face{font-family:Schibsted;src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:JetBrains;src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{--bg:#12141b;--panel:#1c1f29;--line:#363b49;--text:#eceef3;--soft:#adb3c1;--accent:#7ed3e6;--on-accent:#06191e;--r:8px}
+@media (prefers-color-scheme:light){:root{--bg:#f5f6f8;--panel:#e7e9ee;--line:#c6cad4;--text:#191c24;--soft:#4c5362;--accent:#0b5a6e;--on-accent:#fff}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 Schibsted,system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,pre:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+header{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.25rem 0;font-size:1rem}
+header a,footer a{display:inline-block;padding:.25rem 0}
+.name{font-weight:700;color:var(--text);text-decoration:none}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,5.4vw,4rem);font-weight:800;letter-spacing:-.03em;max-width:17ch}
+h2{font-size:clamp(1.6rem,3vw,2.25rem);font-weight:750;letter-spacing:-.02em}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:.9rem 0 0;max-width:64ch}
+.hero{padding:clamp(2rem,6vw,4.5rem) 0 2.5rem}
+.hero p{font-size:1.2rem;color:var(--soft);max-width:54ch}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:1.75rem}
+.button{background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;padding:.75rem 1.2rem;border-radius:var(--r)}
+img{display:block;max-width:100%;height:auto;border-radius:var(--r)}
+figure{margin:0}
+figcaption{color:var(--soft);font-size:1rem;margin-top:.7rem;max-width:60ch}
+section{padding:clamp(2.5rem,6vw,5rem) 0 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
+.stack{display:grid;gap:2rem}
+.bar{background:#000;border-radius:var(--r);padding:.75rem;overflow-x:auto;margin-top:1.5rem}
+.bar img{border-radius:0;max-width:none}
+code,pre{font-family:JetBrains,ui-monospace,monospace;font-size:.92em}
+:not(pre)>code{background:var(--panel);padding:.12em .35em;border-radius:4px;overflow-wrap:anywhere}
+.code{position:relative;margin-top:1.25rem}
+pre{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:1rem;overflow-x:auto;line-height:1.7}
+.code button{margin-top:.6rem;min-height:44px;font:600 1rem Schibsted,system-ui,sans-serif;color:var(--text);background:none;border:1px solid var(--line);border-radius:var(--r);padding:.5rem 1rem;cursor:pointer}
+.code button:hover{border-color:var(--accent)}
+ul,ol{margin:1rem 0 0;padding-left:1.2rem;max-width:64ch}
+li+li{margin-top:.45rem}
+.qa{border-top:1px solid var(--line);padding:1.75rem 0}
+.qa:first-of-type{margin-top:1.75rem}
+footer{border-top:1px solid var(--line);margin-top:4rem;padding:1.75rem 0 3rem;color:var(--soft);font-size:1rem}
+@media (min-width:900px){
+.split{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:3rem;align-items:start}
+.split.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.sticky{position:sticky;top:2rem}
+.qa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:3rem}
+.qa div>:first-child{margin-top:0}
+}
+dl{margin:1.5rem 0 0}
+dl div{border-top:1px solid var(--line);padding:.9rem 0}
+dt{font-weight:700}
+dd{margin:.15rem 0 0;color:var(--soft)}
+h3+.code{margin-top:.75rem}
+.step{margin-top:2rem}
+@media (min-width:900px){dl div{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem}dd{margin:0}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<a class="name" href="https://github.com/osamarehman/halcyon">halcyon</a>
+<nav aria-label="Page"><a href="#install">Install</a> &nbsp; <a href="#windows">From Windows</a> &nbsp; <a href="#questions">Questions</a> &nbsp; <a href="https://github.com/osamarehman/halcyon">GitHub</a></nav>
+</header>
+<main class="wrap">
+<div class="hero">
+<h1>Bazzite, set up for games and code</h1>
+<p>Halcyon is my own Linux desktop image. It takes Bazzite GNOME for NVIDIA cards and adds Docker, build tools and a dark macOS-style theme, so a new install is ready to use.</p>
+<div class="actions"><a class="button" href="#install">Switch to it</a><a href="https://github.com/osamarehman/halcyon/blob/main/recipes/recipe.yml">Read the recipe</a></div>
+</div>
+<figure>
+<img src="screenshots/halcyon-bazzite-gnome-macos-theme-desktop.webp" width="1600" height="900" fetchpriority="high" alt="Halcyon desktop: Bazzite GNOME with the dark WhiteSur macOS-style theme and a dock with Files, Zen Browser, Terminal, Steam and LibreOffice">
+<figcaption>The desktop a new user gets, with Bazzite's own wallpaper.</figcaption>
+</figure>
+
+<section>
+<div class="split">
+<div class="sticky">
+<h2>What is in the image</h2>
+<p>The drivers, Docker, build tools and theme are part of the system, so they update and roll back together. Most of the apps are Flatpaks and update on their own.</p>
+<p>Language toolchains are left out because they change faster than the image does. One command, <code>ujust setup-dev</code>, puts them in your home folder.</p>
+</div>
+<div>
+<img src="screenshots/halcyon-fedora-atomic-docker-dev-tools.webp" width="1600" height="900" loading="lazy" alt="Terminal on Halcyon showing Docker, gcc, GitHub CLI and ripgrep already installed on a Fedora Atomic desktop, next to the Files app">
+<dl>
+<div><dt>Base</dt><dd>Bazzite GNOME with the open NVIDIA driver, and Steam</dd></div>
+<div><dt>Containers</dt><dd>Docker Engine with Compose and Buildx, Podman, Distrobox</dd></div>
+<div><dt>Build tools</dt><dd>gcc, clang, make, cmake, OpenSSL headers</dd></div>
+<div><dt>Command line</dt><dd>gh, ripgrep, fd, jq, adb, fastboot</dd></div>
+<div><dt>Apps</dt><dd>Brave, Zen, Chrome, LibreOffice, qBittorrent, mpv, Flatseal</dd></div>
+<div><dt>Theme</dt><dd>WhiteSur Dark for windows, icons and cursors, Dash to Dock, JetBrains Mono Nerd Font</dd></div>
+<div><dt>From setup-dev</dt><dd>Rust, Node, Python, Bun, Go, Java, uv, Zed, Claude Code, AB Download Manager</dd></div>
+</dl>
+</div>
+</div>
+</section>
+
+<section id="install">
+<div class="split flip">
+<div>
+<h2>Install</h2>
+<div class="step"><h3>1. Install Bazzite</h3><p>Get the GNOME version for NVIDIA from <a href="https://bazzite.gg">bazzite.gg</a> and install it as usual.</p></div>
+<div class="step"><h3>2. Switch to Halcyon and restart</h3>
+<div class="code"><pre tabindex="0"><code>sudo bootc switch ghcr.io/osamarehman/halcyon:latest
+systemctl reboot</code></pre><button type="button" hidden>Copy commands</button></div></div>
+<div class="step"><h3>3. Turn on signature checks and restart</h3>
+<div class="code"><pre tabindex="0"><code>sudo bootc switch --enforce-container-sigpolicy ghcr.io/osamarehman/halcyon:latest
+systemctl reboot</code></pre><button type="button" hidden>Copy commands</button></div><p>From here on, the system only accepts updates signed with this project's key.</p></div>
+<div class="step"><h3>4. Finish your account</h3>
+<div class="code"><pre tabindex="0"><code>ujust apply-theme
+ujust setup-dev</code></pre><button type="button" hidden>Copy commands</button></div></div>
+</div>
+<div>
+<h3>Before you switch</h3>
+<ul>
+<li>You need an NVIDIA card that works with NVIDIA's open driver, which means GTX 16 series, RTX 20 series or newer.</li>
+<li>Back up your files, as you would before any system change.</li>
+<li>This is one person's setup. It follows what I use, and a change I make reaches you with the next update.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="windows">
+<h2>Moving from Windows</h2>
+<p>The repo has a PowerShell script that copies your browser data to a drive Linux can read. Close your browsers, then run it on Windows from a copy of the repo:</p>
+<div class="code"><pre tabindex="0"><code>pwsh -File migrate\backup-windows.ps1 -Dest E:\linux-migration</code></pre><button type="button" hidden>Copy command</button></div>
+<p>Then on Halcyon, with your own paths:</p>
+<div class="code"><pre tabindex="0"><code>ujust import-zen /run/media/$USER/SHARED/linux-migration/zen
+ujust import-cs2 /path/to/SteamLibrary</code></pre><button type="button" hidden>Copy commands</button></div>
+<ul>
+<li><strong>Zen Browser</strong> moves completely, with logins, history and extensions.</li>
+<li><strong>Counter-Strike 2</strong> is copied from your Windows Steam folder, so Steam doesn't download all of it again.</li>
+<li><strong>Chrome and Brave</strong> only bring bookmarks. Windows encrypts their passwords, so turn on Sync before you leave.</li>
+</ul>
+</section>
+
+<section id="questions">
+<h2>Questions</h2>
+<div class="qa"><h3>How do I use Docker on Bazzite?</h3><div>
+<p>On Halcyon, Docker Engine is already in the image. Run <code>ujust setup-dev</code> once to add yourself to the <code>docker</code> group, then log out and back in. After that <code>docker</code> works without <code>sudo</code>. Being in that group gives your account root-level access through Docker.</p>
+</div></div>
+<div class="qa"><h3>How is this different from Bazzite?</h3><div>
+<p>It is Bazzite underneath, with the same kernel, drivers and gaming setup. Halcyon adds the apps, Docker, build tools and theme listed above. If you mostly play games, stock Bazzite is the better choice because a whole team looks after it.</p>
+</div></div>
+<div class="qa"><h3>How do updates work?</h3><div>
+<p>GitHub rebuilds the image every day from the latest stable Bazzite. Run <code>ujust update</code> and restart to get it.</p>
+</div></div>
+<div class="qa"><h3>What if an update breaks something?</h3><div>
+<p>Run this and restart to go back to the version you had before:</p><div class="code"><pre tabindex="0"><code>rpm-ostree rollback</code></pre><button type="button" hidden>Copy command</button></div>
+</div></div>
+<div class="qa"><h3>How do I go back to stock Bazzite?</h3><div>
+<p>Switch the same way you came, then restart. Your home folder stays, including the theme files <code>ujust apply-theme</code> added there.</p><div class="code"><pre tabindex="0"><code>sudo bootc switch ghcr.io/ublue-os/bazzite-gnome-nvidia-open:stable</code></pre><button type="button" hidden>Copy command</button></div>
+</div></div>
+<div class="qa"><h3>Does it work with AMD or Intel graphics?</h3><div>
+<p>It is built for NVIDIA and I only run it on an RTX 5060 Ti. For AMD or Intel, copy the repo and change <code>base-image</code> in the recipe to <code>ghcr.io/ublue-os/bazzite-gnome</code>.</p>
+</div></div>
+<div class="qa"><h3>Can I make my own Bazzite image from this?</h3><div>
+<p>Yes. It is built with <a href="https://blue-build.org">BlueBuild</a>, and almost everything is in one file, <a href="https://github.com/osamarehman/halcyon/blob/main/recipes/recipe.yml">recipe.yml</a>. Fork the repo, make your own signing key, edit the list of packages and push. GitHub Actions builds the image for you.</p>
+</div></div>
+<div class="qa"><h3>Do AI coding agents understand a read-only system?</h3><div>
+<p>They often try <code>dnf install</code>, which fails here. Halcyon includes <a href="https://github.com/osamarehman/halcyon/blob/main/files/system/usr/share/halcyon/AGENTS.md">a short guide for agents</a> that says what is installed and how to add tools. <code>ujust setup-dev</code> connects it to Claude Code.</p>
+</div></div>
+</section>
+</main>
+<footer class="wrap">
+<p>Made by <a href="https://github.com/osamarehman">Usama Rehman</a>. The recipe and scripts are free to use under the <a href="https://github.com/osamarehman/halcyon/blob/main/LICENSE">MIT license</a>. The software in the image keeps its own licenses.</p>
+<p><a href="https://bazzite.gg">Bazzite</a>, <a href="https://blue-build.org">BlueBuild</a> and <a href="https://github.com/vinceliuice/WhiteSur-gtk-theme">WhiteSur</a> are separate projects by other people. Halcyon is not affiliated with them, NVIDIA, Valve or Apple.</p>
+</footer>
+<script>
+if(navigator.clipboard)document.querySelectorAll('.code button').forEach(function(b){var t=b.textContent;b.hidden=false;b.setAttribute('aria-live','polite');b.onclick=function(){navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function(){b.textContent='Copied'},function(){b.textContent='Select the text to copy it'});setTimeout(function(){b.textContent=t},2000)}});
+</script>
+</body>
+</html>
