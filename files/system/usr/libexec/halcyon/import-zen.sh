@@ -6,7 +6,10 @@ set -euo pipefail
 src="${1:?Usage: import-zen.sh /path/to/linux-migration/zen}"
 [[ -d "$src/Profiles" ]] || { echo "No Profiles folder in $src" >&2; exit 1; }
 
-if pgrep -f 'zen(-bin)?( |$)' >/dev/null; then
+# Match the process name, not the full command line: this script, ujust and a running
+# "flatpak install app.zen_browser.zen" all have "zen" in their arguments.
+if pgrep -x 'zen|zen-bin' >/dev/null || \
+   flatpak ps --columns=application 2>/dev/null | grep -xF app.zen_browser.zen >/dev/null; then
     echo "Zen is running. Close it and run this again." >&2
     exit 1
 fi
