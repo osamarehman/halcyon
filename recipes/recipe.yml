@@ -61,6 +61,10 @@ modules:
       - install-whitesur.sh
     snippets:
       - "chmod +x /usr/libexec/halcyon/*.sh"
+      # Bazzite leaves an older copy of these settings here. It hides the current ones from the rpm and
+      # crashes the extension; without it GNOME uses /usr/share/glib-2.0/schemas.
+      - "rm -rf /usr/share/gnome-shell/extensions/blur-my-shell@aunetx/schemas"
+      - "test -f /usr/share/glib-2.0/schemas/org.gnome.shell.extensions.blur-my-shell.gschema.xml"
       # compile /etc/dconf/db/distro.d into the system defaults database
       - "dconf update"
 
