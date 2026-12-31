@@ -82,6 +82,10 @@ the machine picks it up with `ujust update`.
 - Theme install: `files/scripts/install-whitesur.sh`
 - `ujust` recipes: `files/justfiles/halcyon.just`
 
+## Who built this
+
+I'm Usama Rehman, an independent systems and AI engineer. I build custom CRMs, AI phone agents and coded automations, deploy each one on its own server and stay on to run it. If you need a system built for your business, [start a project](https://www.usamarehman.dev/#contact).
+
 ## License
 
 [MIT](LICENSE). This covers the recipe, scripts and documentation here. Bazzite, WhiteSur and the other
